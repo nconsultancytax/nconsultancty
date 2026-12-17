@@ -1,5 +1,5 @@
 ---
-import { contact } from '@data/contact'
+import { contact, SITE_URL, serviceArea, social } from '@data/contact'
 
 interface Props {
   title: string
@@ -10,15 +10,25 @@ interface Props {
 
 const {
   title,
-  description = 'Professional accounting, tax filing, GST registration, and business registration services across India. 100% online, accurate, and affordable.',
+  description = `GST registration & filing, income tax returns, TDS, accounting and business registration in ${serviceArea.city}, ${serviceArea.district} district — visit our office or get it done 100% online anywhere in India.`,
   ogImage = '/og-image.jpg',
   canonicalUrl,
 } = Astro.props
 
-const siteUrl = import.meta.env.PUBLIC_SITE_URL || 'https://www.naccountstax.com'
+// Hard-coded on purpose: a stale PUBLIC_SITE_URL env var previously pointed
+// canonicals and the sitemap at a domain that does not exist.
+const siteUrl = SITE_URL
 const fullTitle = title === 'Home'
-  ? 'N Accounts & Tax Consultancy — Act Wise & Act Precise on Your Finances'
+  ? `Tax & GST Consultant in ${serviceArea.city} | N Accounts & Tax Consultancy`
   : `${title} | N Accounts & Tax Consultancy`
+
+const sameAs = [
+  contact.mapsUrl,
+  social.instagram,
+  social.linkedin,
+  social.facebook,
+  social.youtube,
+].filter(Boolean)
 const canonical = canonicalUrl || new URL(Astro.url.pathname, siteUrl).href
 const gtmId = import.meta.env.PUBLIC_GTM_ID || ''
 ---
@@ -48,6 +58,8 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID || ''
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={`${siteUrl}${ogImage}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="N Accounts & Tax Consultancy" />
     <meta property="og:locale" content="en_IN" />
@@ -119,13 +131,27 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID || ''
     <!-- Organization JSON-LD Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
+      "@type": "AccountingService",
+      "@id": `${siteUrl}/#business`,
       "name": "N Accounts & Tax Consultancy",
       "alternateName": "N Accounts, Tax & GST Consultancy",
       "url": siteUrl,
-      "logo": `${siteUrl}/favicon.svg`,
+      "logo": `${siteUrl}/icon-192.png`,
       "image": `${siteUrl}/og-image.jpg`,
-      "description": "Professional accounting, tax filing, GST registration, and business registration services across India. 100% online, accurate, and affordable.",
+      "description": `Tax consultant in ${serviceArea.city}, ${serviceArea.district} offering GST registration and filing, income tax returns, TDS/TCS, accounting and business registration — in person and online across India.`,
+      "hasMap": contact.mapsUrl,
+      "founder": {
+        "@type": "Person",
+        "name": "Nikunn S",
+        "jobTitle": "Founder & Lead Consultant",
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "B.Com (Professional Accounting)"
+        },
+        "knowsAbout": ["GST", "Income Tax", "TDS", "Accounting", "Business Registration"],
+        ...(social.founderLinkedin ? { "sameAs": [social.founderLinkedin] } : {})
+      },
       "telephone": contact.phone,
       "email": contact.email,
       "address": {
@@ -149,17 +175,13 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID || ''
           "closes": "18:00"
         }
       ],
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "bestRating": "5",
-        "ratingCount": "100"
-      },
-      "priceRange": "$$",
-      "areaServed": {
-        "@type": "Country",
-        "name": "India"
-      },
+      "priceRange": "₹₹",
+      "currenciesAccepted": "INR",
+      "areaServed": [
+        ...serviceArea.nearby.map((name) => ({ "@type": "City", "name": name })),
+        { "@type": "State", "name": serviceArea.state },
+        { "@type": "Country", "name": "India" }
+      ],
       "serviceType": [
         "GST Registration & Filing",
         "Income Tax Return Filing",
@@ -171,9 +193,7 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID || ''
         "Trademark Registration",
         "Digital Signature Certificate"
       ],
-      "sameAs": [
-        contact.mapsUrl
-      ]
+      "sameAs": sameAs
     })} />
   </head>
 

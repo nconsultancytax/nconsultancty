@@ -1,0 +1,67 @@
+---
+import PageLayout from '@layouts/PageLayout.astro'
+import PageHero from '@components/sections/PageHero.astro'
+import CtaBanner from '@components/sections/CtaBanner.astro'
+
+interface GuideModule {
+  url: string
+  frontmatter: {
+    title: string
+    description: string
+    category?: string
+    published?: string
+    updated?: string
+    readMinutes?: number
+    order?: number
+  }
+}
+
+const modules = Object.values(
+  import.meta.glob<GuideModule>('./*.md', { eager: true })
+)
+
+const guides = modules
+  .map((m) => ({ ...m.frontmatter, url: m.url.endsWith('/') ? m.url : `${m.url}/` }))
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
+---
+
+<PageLayout
+  title="Business Guides — GST, Income Tax, Employees & Loans"
+  description="Plain-language guides for shop owners and small businesses in Tiruchengode and Namakkal: GST display rules, input tax credit, staff compliance, bank loans and choosing a business type."
+>
+  <PageHero
+    heading="Business Guides"
+    sub="Practical answers to the questions our clients in Tiruchengode and Namakkal ask us every week."
+    breadcrumbItems={[{ label: 'Guides', href: '' }]}
+  />
+
+  <section class="section-py">
+    <div class="container">
+      <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {guides.map((g) => (
+          <li>
+            <a
+              href={g.url}
+              class="group flex flex-col h-full rounded-xl border border-gray-200 bg-white p-6 hover:border-amber hover:shadow-lg transition-all"
+            >
+              {g.category && (
+                <span class="self-start mb-3 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-amber-dark bg-amber/10 rounded-pill">
+                  {g.category}
+                </span>
+              )}
+              <h2 class="font-heading font-semibold text-lg text-navy group-hover:text-amber-dark transition-colors mb-2">
+                {g.title}
+              </h2>
+              <p class="text-sm text-text-mid leading-relaxed flex-1">{g.description}</p>
+              <span class="mt-4 text-sm font-medium text-navy">
+                Read guide{g.readMinutes ? ` · ${g.readMinutes} min` : ''} &rarr;
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBanner />
+</PageLayout>

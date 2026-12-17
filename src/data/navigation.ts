@@ -27,6 +27,7 @@ export const mainNav: NavItem[] = [
       { label: 'Trademark Registration', href: '/services/trademark-registration/' },
     ],
   },
+  { label: 'Guides', href: '/guides/' },
   { label: 'FAQ', href: '/faq/' },
   { label: 'Contact', href: '/contact/' },
 ]
@@ -60,6 +61,7 @@ export const footerQuickLinks = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '/about-us/' },
   { label: 'Services', href: '/services/' },
+  { label: 'Business Guides', href: '/guides/' },
   { label: 'FAQ', href: '/faq/' },
   { label: 'Contact Us', href: '/contact/' },
 ]

@@ -5,6 +5,7 @@ import PageHero from '@components/sections/PageHero.astro'
 import ServiceSidebar from '@components/ui/ServiceSidebar.astro'
 import MobileCTABar from '@components/ui/MobileCTABar.astro'
 import CtaBanner from '@components/sections/CtaBanner.astro'
+import { SITE_URL, serviceArea } from '@data/contact'
 
 interface Props {
   title: string
@@ -19,9 +20,30 @@ const breadcrumbItems = [
   { label: 'Services', href: '/services/' },
   { label: serviceName, href: '' },
 ]
+
+// Local SEO: put the town in the <title> and meta description of every service page
+const localTitle = `${title} in ${serviceArea.city}`
+const localDescription = `${description ?? serviceName} Office in ${serviceArea.city}, ${serviceArea.district} — or 100% online across India. Free consultation.`
+
+const pageUrl = new URL(`/services/${serviceSlug}/`, SITE_URL).href
+// (Breadcrumb structured data is already emitted as microdata by Breadcrumb.astro)
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: serviceName,
+  serviceType: serviceName,
+  description: description,
+  url: pageUrl,
+  provider: { '@id': `${SITE_URL}/#business` },
+  areaServed: [
+    ...serviceArea.nearby.map((name) => ({ '@type': 'City', name })),
+    { '@type': 'Country', name: 'India' },
+  ],
+}
 ---
 
-<PageLayout title={title} description={description}>
+<PageLayout title={localTitle} description={localDescription}>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <!-- Page hero -->
   <PageHero heading={serviceName} breadcrumbItems={breadcrumbItems} />
 
