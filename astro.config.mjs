@@ -14,4 +14,7 @@ export default defineConfig({
   ],
 
   output: 'static',
+
+  // Preload internal pages on hover/touch so navigation feels instant
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 })

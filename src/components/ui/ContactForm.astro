@@ -1,6 +1,8 @@
 ---
 import { services } from '@data/services'
-import { Send, Loader2, Lock } from 'lucide-astro'
+import Send from 'lucide-astro/Send'
+import Loader2 from 'lucide-astro/Loader2'
+import Lock from 'lucide-astro/Lock'
 
 ---
 
@@ -215,7 +217,7 @@ import { Send, Loader2, Lock } from 'lucide-astro'
         if (data.success) {
           form.reset()
           document.getElementById('form-success')?.classList.remove('hidden')
-          window.dataLayer?.push({ event: 'contact_form_submit' })
+          window.gtag?.('event', 'contact_form_submit')
         } else {
           document.getElementById('form-error-msg')?.classList.remove('hidden')
         }

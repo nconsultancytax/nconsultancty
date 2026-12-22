@@ -8,9 +8,9 @@
    All design tokens are declared here.
    Component styling references these via var(--token-name).
 
-   Two-layer architecture:
-     Layer 1  --color-*          Semantic theme colors (raw hex lives here only)
-     Layer 2  --btn-*, --card-*… Component tokens (reference Layer 1)
+   Layer 1  --color-*          Semantic theme colors (raw hex lives here only)
+   Layer 2  component tokens   Only those a component actually references;
+                               unused tokens were removed — add back as needed.
    ========================================================= */
 :root {
 
@@ -22,7 +22,6 @@
 
   /* Brand — primary (deep slate navy) */
   --color-primary:          #0F172A;
-  --color-primary-dark:     #1E293B;
 
   /* Brand — accent / CTA (luxe gold) */
   --color-accent:           #CA8A04;
@@ -48,7 +47,6 @@
   /* Status */
   --color-success:          #10B981;
   --color-error:            #EF4444;
-  --color-info:             #3B82F6;
   --color-whatsapp:         #25D366;
 
   /* -------------------------------------------------------
@@ -75,14 +73,11 @@
   /* Border radii */
   --radius-default:         6px;
   --radius-card:            12px;
-  --radius-card-lg:         16px;
   --radius-pill:            9999px;
 
   /* Box shadows */
-  --shadow-sm:              0 1px 3px rgba(0, 0, 0, 0.08);
   --shadow-md:              0 4px 12px rgba(0, 0, 0, 0.10);
   --shadow-lg:              0 8px 24px rgba(0, 0, 0, 0.12);
-  --shadow-xl:              0 16px 40px rgba(0, 0, 0, 0.15);
   --shadow-accent:          0 4px 16px rgba(202, 138, 4, 0.35);
   --shadow-accent-hover:    0 6px 20px rgba(202, 138, 4, 0.45);
   --shadow-nav:             0 2px 8px rgba(0, 0, 0, 0.08);
@@ -95,7 +90,6 @@
   /* Gradients */
   --gradient-primary:       linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
   --gradient-accent:        linear-gradient(135deg, #CA8A04 0%, #A16207 100%);
-  --gradient-text-accent:   linear-gradient(135deg, #CA8A04, #A16207);
 
   /* Focus ring */
   --focus-color:            var(--color-accent);
@@ -108,32 +102,17 @@
      ------------------------------------------------------- */
 
   /* Primary button (accent background) */
-  --btn-primary-bg:           var(--color-accent);
-  --btn-primary-bg-hover:     var(--color-accent-dark);
-  --btn-primary-text:         var(--color-text-inverse);
   --btn-primary-shadow:       var(--shadow-accent);
   --btn-primary-shadow-hover: var(--shadow-accent-hover);
 
   /* Secondary button (primary brand outline) */
-  --btn-secondary-border:     var(--color-primary);
-  --btn-secondary-text:       var(--color-primary);
-  --btn-secondary-bg-hover:   var(--color-primary);
-  --btn-secondary-text-hover: var(--color-text-inverse);
 
   /* Ghost button (for use on primary/dark backgrounds) */
-  --btn-ghost-border:         var(--color-text-inverse);
-  --btn-ghost-text:           var(--color-text-inverse);
-  --btn-ghost-bg-hover:       var(--color-text-inverse);
-  --btn-ghost-text-hover:     var(--color-primary);
 
   /* WhatsApp button */
-  --btn-wa-bg:                var(--color-whatsapp);
-  --btn-wa-text:              var(--color-text-inverse);
   --btn-wa-shadow:            var(--shadow-wa);
 
   /* Shared button properties */
-  --btn-radius:               var(--radius-pill);
-  --btn-transition:           var(--transition-fast);
 
   /* -------------------------------------------------------
      GROUP 4 — LAYOUT COMPONENT TOKENS
@@ -141,25 +120,8 @@
      ------------------------------------------------------- */
 
   /* Header */
-  --header-bg:              var(--color-surface);
-  --header-text:            var(--color-text);
-  --header-nav-color:       var(--color-text);
-  --header-nav-hover:       var(--color-accent);
-  --header-logo-accent:     var(--color-accent);
-  --header-shadow:          var(--shadow-nav);
-  --header-height-mobile:   3.75rem;   /* 60px */
-  --header-height-desktop:  4.5rem;    /* 72px */
 
   /* Footer (sits on primary brand background) */
-  --footer-bg:              var(--color-primary);
-  --footer-text-primary:    var(--color-text-inverse);
-  --footer-text-secondary:  rgba(255, 255, 255, 0.60);
-  --footer-text-faint:      rgba(255, 255, 255, 0.40);
-  --footer-text-muted:      rgba(255, 255, 255, 0.50);
-  --footer-link-color:      rgba(255, 255, 255, 0.60);
-  --footer-link-hover:      var(--color-accent);
-  --footer-logo-accent:     var(--color-accent);
-  --footer-divider:         rgba(255, 255, 255, 0.10);
 
   /* -------------------------------------------------------
      GROUP 5 — CARD TOKENS
@@ -187,13 +149,6 @@
   --svc-card-cta-color:     var(--color-accent);
 
   /* Review card */
-  --review-card-border:     var(--color-border);
-  --review-card-star-filled: #EAB308;
-  --review-card-star-empty:  #D1D5DB;
-  --review-card-name-color:  var(--color-primary);
-  --review-card-text-color:  var(--color-text-muted);
-  --review-card-date-color:  var(--color-text-muted);
-  --review-card-divider:     var(--color-border-subtle);
 
   /* WhyChoose card — dark variant (on primary gradient background) */
   --why-card-dark-bg:        rgba(255, 255, 255, 0.10);
@@ -214,42 +169,18 @@
      ------------------------------------------------------- */
 
   /* Hero */
-  --hero-bg:                var(--gradient-primary);
-  --hero-text-primary:      var(--color-text-inverse);
-  --hero-text-secondary:    rgba(255, 255, 255, 0.70);
-  --hero-accent:            var(--color-accent);
-  --hero-chip-bg:           rgba(202, 138, 4, 0.10);
-  --hero-chip-text:         var(--color-accent);
 
   /* CTA Banner */
-  --cta-bg:                 var(--gradient-accent);
-  --cta-heading-color:      var(--color-text-inverse);
-  --cta-body-color:         rgba(255, 255, 255, 0.80);
 
   /* Stats strip */
-  --stats-bg:               transparent;
-  --stats-number-color:     var(--color-accent);
-  --stats-label-color:      var(--color-text-muted);
 
   /* About section */
-  --about-bg:               var(--color-surface);
-  --about-photo-bg:         var(--color-surface-muted);
-  --about-point-icon:       var(--color-accent);
 
   /* Why Choose Us section */
-  --why-section-bg:         var(--gradient-primary);
 
   /* Trust strip */
-  --trust-bg:               var(--color-surface);
-  --trust-border:           var(--color-border);
-  --trust-icon-color:       var(--color-accent);
-  --trust-label-color:      var(--color-primary);
 
   /* Reviews carousel */
-  --reviews-bg:             var(--color-surface);
-  --reviews-star-color:     var(--color-accent);
-  --reviews-link-color:     var(--color-accent);
-  --reviews-link-hover:     var(--color-accent-dark);
 
   /* -------------------------------------------------------
      GROUP 7 — UI COMPONENT TOKENS
@@ -257,14 +188,6 @@
      ------------------------------------------------------- */
 
   /* Contact form */
-  --contact-label-color:        var(--color-text);
-  --contact-input-bg:           var(--color-surface);
-  --contact-input-border:       var(--color-border-strong);
-  --contact-input-border-focus: var(--color-accent);
-  --contact-input-ring-focus:   rgba(202, 138, 4, 0.15);
-  --contact-input-radius:       var(--radius-default);
-  --contact-required-color:     var(--color-error);
-  --contact-error-text:         var(--color-error);
   --contact-error-border:       var(--color-error);
   --contact-success-bg:         rgba(16, 185, 129, 0.10);
   --contact-success-border:     rgba(16, 185, 129, 0.30);
@@ -280,15 +203,8 @@
   --faq-icon-color:             var(--color-text-muted);
   --faq-icon-hover:             var(--color-accent);
   --faq-answer-color:           var(--color-text-muted);
-  --faq-transition:             var(--transition-medium);
 
   /* Service sidebar */
-  --sidebar-bg:                 var(--color-surface-alt);
-  --sidebar-border:             var(--color-border);
-  --sidebar-heading-color:      var(--color-primary);
-  --sidebar-link-color:         var(--color-text);
-  --sidebar-link-hover:         var(--color-accent);
-  --sidebar-divider:            var(--color-border);
 
   /* Category tabs */
   --tabs-active-bg:             var(--color-primary);
@@ -300,14 +216,6 @@
   --tabs-transition:            var(--transition-fast);
 
   /* Mobile CTA bar */
-  --mobile-cta-bg:              var(--color-surface);
-  --mobile-cta-border:          var(--color-border);
-  --mobile-cta-enquire-bg:      var(--color-accent);
-  --mobile-cta-enquire-text:    var(--color-text-inverse);
-  --mobile-cta-enquire-shadow:  var(--shadow-accent);
-  --mobile-cta-wa-bg:           var(--color-whatsapp);
-  --mobile-cta-wa-text:         var(--color-text-inverse);
-  --mobile-cta-wa-shadow:       var(--shadow-wa);
 }
 
 @tailwind base;
@@ -467,37 +375,11 @@
     box-shadow: var(--btn-primary-shadow-hover);
   }
 
-  /* Secondary button */
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-heading font-semibold text-navy border-2 border-navy rounded-pill transition-all duration-200;
-  }
-
-  .btn-secondary:hover {
-    @apply bg-navy text-white;
-  }
-
-  /* Ghost button (white outline — on dark backgrounds) */
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-heading font-semibold text-white border-2 border-white rounded-pill transition-all duration-200;
-  }
-
-  .btn-ghost:hover {
-    @apply bg-white text-navy;
-  }
-
   /* Section heading label pill */
   .label-pill {
     @apply inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-pill text-amber bg-amber/10;
   }
 
-  /* Star rating */
-  .star-filled {
-    color: var(--review-card-star-filled);
-  }
-
-  .star-empty {
-    color: var(--review-card-star-empty);
-  }
 }
 
 /* --- Utility layer additions ----------------------------- */
@@ -514,14 +396,6 @@
   /* Text balance for headings */
   .text-balance {
     text-wrap: balance;
-  }
-
-  /* Gradient text */
-  .text-gradient-amber {
-    background: var(--gradient-text-accent);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
   }
 
   /* Geometric hero pattern overlay */

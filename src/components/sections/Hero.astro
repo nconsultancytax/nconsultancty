@@ -1,6 +1,8 @@
 ---
 import Button from '@components/ui/Button.astro'
-import { ArrowRight, Calendar, MessageCircle, Users, IndianRupee, Briefcase } from 'lucide-astro'
+import ArrowRight from 'lucide-astro/ArrowRight'
+import Calendar from 'lucide-astro/Calendar'
+import MessageCircle from 'lucide-astro/MessageCircle'
 import { contact, googleRating, serviceArea } from '@data/contact'
 ---
 
@@ -12,7 +14,7 @@ import { contact, googleRating, serviceArea } from '@data/contact'
     <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
 
       <!-- Left content -->
-      <div class="w-full lg:w-1/2 text-center lg:text-left" data-reveal="left">
+      <div class="w-full lg:w-1/2 text-center lg:text-left">
         <!-- Label chip -->
         <span class="inline-block px-4 py-1.5 mb-5 text-xs font-semibold uppercase tracking-wider text-amber bg-amber/10 rounded-pill">
           {serviceArea.city}, {serviceArea.district} &middot; 100% Online Across India
@@ -53,7 +55,7 @@ import { contact, googleRating, serviceArea } from '@data/contact'
       </div>
 
       <!-- Right column — Consultation card -->
-      <div class="w-full lg:w-1/2 flex justify-center lg:justify-end" data-reveal="right">
+      <div class="w-full lg:w-1/2 flex justify-center lg:justify-end">
         <div class="w-full max-w-sm relative">
           <!-- Glow effect behind card -->
           <div class="absolute -inset-1 bg-gradient-to-br from-amber/20 via-transparent to-amber/10 rounded-[20px] blur-xl" aria-hidden="true"></div>

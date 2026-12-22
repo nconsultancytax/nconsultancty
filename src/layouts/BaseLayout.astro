@@ -1,6 +1,24 @@
 ---
 import { contact, SITE_URL, serviceArea, social } from '@data/contact'
 
+// Self-hosted fonts (no render-blocking request to Google Fonts).
+// Only the weights the site actually uses. Tamil font files are fetched by the
+// browser only when text is rendered in Tamil (unicode-range).
+import '@fontsource/poppins/latin-500.css'
+import '@fontsource/poppins/latin-600.css'
+import '@fontsource/poppins/latin-700.css'
+import '@fontsource/inter/latin-400.css'
+import '@fontsource/inter/latin-500.css'
+import '@fontsource/inter/latin-600.css'
+import '@fontsource/noto-sans-tamil/400.css'
+import '@fontsource/noto-sans-tamil/500.css'
+import '@fontsource/noto-sans-tamil/600.css'
+import '@fontsource/noto-sans-tamil/700.css'
+
+// Global + animation styles (bundled by Vite)
+import '../styles/global.css'
+import '../styles/animations.css'
+
 interface Props {
   title: string
   description?: string
@@ -30,7 +48,6 @@ const sameAs = [
   social.youtube,
 ].filter(Boolean)
 const canonical = canonicalUrl || new URL(Astro.url.pathname, siteUrl).href
-const gtmId = import.meta.env.PUBLIC_GTM_ID || ''
 ---
 
 <!doctype html>
@@ -70,15 +87,6 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID || ''
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${siteUrl}${ogImage}`} />
 
-    <!-- Preconnect to Google Fonts servers to save TCP+TLS round-trips -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Non-render-blocking font load -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap"
-    />
-
     <!-- Language flash prevention: read localStorage before paint -->
     <script is:inline>
       (function() {
@@ -89,44 +97,22 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID || ''
       })();
     </script>
 
-    <!-- GTM Consent Mode default (all denied) -->
-    {gtmId && (
-      <script is:inline define:vars={{ gtmId }}>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){ dataLayer.push(arguments); }
-        gtag('consent', 'default', {
-          analytics_storage: 'denied',
-          ad_storage: 'denied'
-        });
-      </script>
-    )}
-
-    <!-- GTM Script -->
-    {gtmId && (
-      <script is:inline define:vars={{ gtmId }}>
-        (function(w,d,s,l,i){
-          w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
-          var f=d.getElementsByTagName(s)[0],j=d.createElement(s);
-          j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;
-          f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer', gtmId);
-      </script>
-    )}
+    <!-- Consent Mode default: analytics denied until the visitor accepts (see CookieBanner) -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied'
+      });
+    </script>
 
     <!-- Google Analytics (GA4) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VVZQXDQPD"></script>
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-0VVZQXDQPD');
     </script>
-
-    <!-- Global + Animation CSS -->
-    <style is:global>
-      @import '../styles/global.css';
-      @import '../styles/animations.css';
-    </style>
 
     <!-- Organization JSON-LD Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify({
@@ -198,18 +184,6 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID || ''
   </head>
 
   <body class="font-body text-text-dark bg-white antialiased">
-    <!-- GTM noscript fallback -->
-    {gtmId && (
-      <noscript>
-        <iframe
-          src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
-          height="0"
-          width="0"
-          style="display:none;visibility:hidden"
-        ></iframe>
-      </noscript>
-    )}
-
     <slot />
 
     <!-- Scroll-reveal IntersectionObserver -->
