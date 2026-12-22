@@ -2,8 +2,8 @@
 import reviews from '@data/reviews.json'
 import ReviewCard from '@components/cards/ReviewCard.astro'
 import SectionHeading from '@components/ui/SectionHeading.astro'
-import { Star } from 'lucide-astro'
-import { contact } from '@data/contact'
+import Star from 'lucide-astro/Star'
+import { contact, googleRating } from '@data/contact'
 
 // Duplicate for seamless marquee loop
 const allReviews = [...reviews, ...reviews]
@@ -19,12 +19,12 @@ const allReviews = [...reviews, ...reviews]
 
     <!-- Rating badge -->
     <div class="flex items-center justify-center gap-2 mb-8">
-      <div class="flex items-center gap-0.5" role="img" aria-label="Rated 4.8 out of 5 stars">
+      <div class="flex items-center gap-0.5" role="img" aria-label={`Rated ${googleRating.value} out of 5 stars`}>
         {Array.from({ length: 5 }).map(() => (
           <Star class="w-5 h-5 text-amber fill-amber" />
         ))}
       </div>
-      <span class="text-sm font-medium text-navy">4.8 on Google</span>
+      <span class="text-sm font-medium text-navy">{googleRating.value} on Google</span>
     </div>
   </div>
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://naccountstax.in/sitemap-index.xml

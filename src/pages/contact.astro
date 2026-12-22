@@ -3,7 +3,10 @@ import PageLayout from '@layouts/PageLayout.astro'
 import PageHero from '@components/sections/PageHero.astro'
 import ContactForm from '@components/ui/ContactForm.astro'
 import { contactInfo } from '@data/navigation'
-import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-astro'
+import Phone from 'lucide-astro/Phone'
+import Mail from 'lucide-astro/Mail'
+import MapPin from 'lucide-astro/MapPin'
+import Clock from 'lucide-astro/Clock'
 
 const breadcrumbItems = [{ label: 'Contact', href: '' }]
 const mapsUrl = contactInfo.mapsEmbedUrl

@@ -16,7 +16,7 @@ A static consultancy website built with Astro, featuring multi-language support,
 
 **Output mode:** `static` — fully pre-rendered HTML, no server runtime required.
 
-**Site URL:** `https://www.naccountstax.com`
+**Site URL:** `https://naccountstax.in`
 
 ---
 

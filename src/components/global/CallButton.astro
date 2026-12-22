@@ -1,5 +1,5 @@
 ---
-import { Phone } from 'lucide-astro'
+import Phone from 'lucide-astro/Phone'
 import { contact } from '@data/contact'
 ---
 <!-- Mobile-only call button — bottom left -->
@@ -27,7 +27,7 @@ import { contact } from '@data/contact'
     }, { passive: true })
 
     callBtn.addEventListener('click', () => {
-      window.dataLayer?.push({ event: 'phone_click', location: 'floating_button' })
+      window.gtag?.('event', 'phone_click', { location: 'floating_button' })
     })
   }
 </script>

@@ -5,8 +5,8 @@ import sitemap from '@astrojs/sitemap'
 
 // https://astro.build/config
 export default defineConfig({
-  // replace with final domain
-  site: 'https://www.naccountstax.com',
+  // Live domain (no www). Must match SITE_URL in src/data/contact.ts
+  site: 'https://naccountstax.in',
 
   integrations: [
     tailwind(),
@@ -14,4 +14,7 @@ export default defineConfig({
   ],
 
   output: 'static',
+
+  // Preload internal pages on hover/touch so navigation feels instant
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 })
