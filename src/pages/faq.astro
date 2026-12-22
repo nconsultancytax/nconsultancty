@@ -6,6 +6,16 @@ import FaqAccordion from '@components/ui/FaqAccordion.astro'
 import CtaBanner from '@components/sections/CtaBanner.astro'
 import { faqs } from '@data/faqs'
 
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+}
+
 const breadcrumbItems = [{ label: 'FAQ', href: '' }]
 ---
 
@@ -13,6 +23,8 @@ const breadcrumbItems = [{ label: 'FAQ', href: '' }]
   title="Frequently Asked Questions"
   description="Find answers to common questions about ITR filing, GST registration, company registration, and our services."
 >
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
   <PageHero
     heading="Frequently Asked Questions"
     sub="Quick answers to common questions about our services."
