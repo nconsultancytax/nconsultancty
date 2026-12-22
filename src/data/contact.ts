@@ -12,3 +12,37 @@ export const contact = {
     weekend: 'Sun: WhatsApp only',
   },
 }
+
+/** Single source of truth for the live site URL (no www — www.naccountstax.in does not resolve). */
+export const SITE_URL = 'https://naccountstax.in'
+
+/**
+ * Google Business Profile rating — keep in sync with the live profile.
+ * Shown in the hero, stats strip and reviews section. NOT emitted as
+ * structured data (Google ignores self-hosted LocalBusiness ratings).
+ */
+export const googleRating = {
+  value: 4.8,
+  count: 100,
+}
+
+/** Primary town + nearby areas we genuinely serve in person. Used in titles & schema. */
+export const serviceArea = {
+  city: 'Tiruchengode',
+  district: 'Namakkal',
+  state: 'Tamil Nadu',
+  nearby: ['Tiruchengode', 'Namakkal', 'Komarapalayam', 'Rasipuram', 'Erode', 'Salem'],
+}
+
+/**
+ * Social / profile links. Leave a value as '' to hide it.
+ * Filled links appear in the footer and in schema `sameAs`,
+ * which helps Google connect the website to the business entity.
+ */
+export const social = {
+  instagram: '',
+  linkedin: '',
+  facebook: '',
+  youtube: '',
+  founderLinkedin: '',
+}

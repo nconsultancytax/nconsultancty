@@ -1,5 +1,23 @@
 ---
-import { contact } from '@data/contact'
+import { contact, SITE_URL, serviceArea, social } from '@data/contact'
+
+// Self-hosted fonts (no render-blocking request to Google Fonts).
+// Only the weights the site actually uses. Tamil font files are fetched by the
+// browser only when text is rendered in Tamil (unicode-range).
+import '@fontsource/poppins/latin-500.css'
+import '@fontsource/poppins/latin-600.css'
+import '@fontsource/poppins/latin-700.css'
+import '@fontsource/inter/latin-400.css'
+import '@fontsource/inter/latin-500.css'
+import '@fontsource/inter/latin-600.css'
+import '@fontsource/noto-sans-tamil/400.css'
+import '@fontsource/noto-sans-tamil/500.css'
+import '@fontsource/noto-sans-tamil/600.css'
+import '@fontsource/noto-sans-tamil/700.css'
+
+// Global + animation styles (bundled by Vite)
+import '../styles/global.css'
+import '../styles/animations.css'
 
 interface Props {
   title: string
@@ -10,17 +28,26 @@ interface Props {
 
 const {
   title,
-  description = 'Professional accounting, tax filing, GST registration, and business registration services across India. 100% online, accurate, and affordable.',
+  description = `GST registration & filing, income tax returns, TDS, accounting and business registration in ${serviceArea.city}, ${serviceArea.district} district — visit our office or get it done 100% online anywhere in India.`,
   ogImage = '/og-image.jpg',
   canonicalUrl,
 } = Astro.props
 
-const siteUrl = import.meta.env.PUBLIC_SITE_URL || 'https://www.naccountstax.com'
+// Hard-coded on purpose: a stale PUBLIC_SITE_URL env var previously pointed
+// canonicals and the sitemap at a domain that does not exist.
+const siteUrl = SITE_URL
 const fullTitle = title === 'Home'
-  ? 'N Accounts & Tax Consultancy — Act Wise & Act Precise on Your Finances'
+  ? `Tax & GST Consultant in ${serviceArea.city} | N Accounts & Tax Consultancy`
   : `${title} | N Accounts & Tax Consultancy`
+
+const sameAs = [
+  contact.mapsUrl,
+  social.instagram,
+  social.linkedin,
+  social.facebook,
+  social.youtube,
+].filter(Boolean)
 const canonical = canonicalUrl || new URL(Astro.url.pathname, siteUrl).href
-const gtmId = import.meta.env.PUBLIC_GTM_ID || ''
 ---
 
 <!doctype html>
@@ -48,6 +75,8 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID || ''
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={`${siteUrl}${ogImage}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="N Accounts & Tax Consultancy" />
     <meta property="og:locale" content="en_IN" />
@@ -57,15 +86,6 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID || ''
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${siteUrl}${ogImage}`} />
-
-    <!-- Preconnect to Google Fonts servers to save TCP+TLS round-trips -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Non-render-blocking font load -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap"
-    />
 
     <!-- Language flash prevention: read localStorage before paint -->
     <script is:inline>
@@ -77,55 +97,47 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID || ''
       })();
     </script>
 
-    <!-- GTM Consent Mode default (all denied) -->
-    {gtmId && (
-      <script is:inline define:vars={{ gtmId }}>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){ dataLayer.push(arguments); }
-        gtag('consent', 'default', {
-          analytics_storage: 'denied',
-          ad_storage: 'denied'
-        });
-      </script>
-    )}
-
-    <!-- GTM Script -->
-    {gtmId && (
-      <script is:inline define:vars={{ gtmId }}>
-        (function(w,d,s,l,i){
-          w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
-          var f=d.getElementsByTagName(s)[0],j=d.createElement(s);
-          j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;
-          f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer', gtmId);
-      </script>
-    )}
+    <!-- Consent Mode default: analytics denied until the visitor accepts (see CookieBanner) -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied'
+      });
+    </script>
 
     <!-- Google Analytics (GA4) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VVZQXDQPD"></script>
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-0VVZQXDQPD');
     </script>
 
-    <!-- Global + Animation CSS -->
-    <style is:global>
-      @import '../styles/global.css';
-      @import '../styles/animations.css';
-    </style>
-
     <!-- Organization JSON-LD Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
+      "@type": "AccountingService",
+      "@id": `${siteUrl}/#business`,
       "name": "N Accounts & Tax Consultancy",
       "alternateName": "N Accounts, Tax & GST Consultancy",
       "url": siteUrl,
-      "logo": `${siteUrl}/favicon.svg`,
+      "logo": `${siteUrl}/icon-192.png`,
       "image": `${siteUrl}/og-image.jpg`,
-      "description": "Professional accounting, tax filing, GST registration, and business registration services across India. 100% online, accurate, and affordable.",
+      "description": `Tax consultant in ${serviceArea.city}, ${serviceArea.district} offering GST registration and filing, income tax returns, TDS/TCS, accounting and business registration — in person and online across India.`,
+      "hasMap": contact.mapsUrl,
+      "founder": {
+        "@type": "Person",
+        "name": "Nikunn S",
+        "jobTitle": "Founder & Lead Consultant",
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "B.Com (Professional Accounting)"
+        },
+        "knowsAbout": ["GST", "Income Tax", "TDS", "Accounting", "Business Registration"],
+        ...(social.founderLinkedin ? { "sameAs": [social.founderLinkedin] } : {})
+      },
       "telephone": contact.phone,
       "email": contact.email,
       "address": {
@@ -149,17 +161,13 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID || ''
           "closes": "18:00"
         }
       ],
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "bestRating": "5",
-        "ratingCount": "100"
-      },
-      "priceRange": "$$",
-      "areaServed": {
-        "@type": "Country",
-        "name": "India"
-      },
+      "priceRange": "₹₹",
+      "currenciesAccepted": "INR",
+      "areaServed": [
+        ...serviceArea.nearby.map((name) => ({ "@type": "City", "name": name })),
+        { "@type": "State", "name": serviceArea.state },
+        { "@type": "Country", "name": "India" }
+      ],
       "serviceType": [
         "GST Registration & Filing",
         "Income Tax Return Filing",
@@ -171,25 +179,11 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID || ''
         "Trademark Registration",
         "Digital Signature Certificate"
       ],
-      "sameAs": [
-        contact.mapsUrl
-      ]
+      "sameAs": sameAs
     })} />
   </head>
 
   <body class="font-body text-text-dark bg-white antialiased">
-    <!-- GTM noscript fallback -->
-    {gtmId && (
-      <noscript>
-        <iframe
-          src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
-          height="0"
-          width="0"
-          style="display:none;visibility:hidden"
-        ></iframe>
-      </noscript>
-    )}
-
     <slot />
 
     <!-- Scroll-reveal IntersectionObserver -->

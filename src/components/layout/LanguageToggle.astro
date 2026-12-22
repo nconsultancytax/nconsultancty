@@ -62,7 +62,7 @@
       window.history.replaceState({}, '', url.toString())
 
       // Fire analytics event
-      window.dataLayer?.push({ event: 'language_toggle', to_language: lang })
+      window.gtag?.('event', 'language_toggle', { to_language: lang })
     }
   }
 

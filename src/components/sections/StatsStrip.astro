@@ -1,8 +1,9 @@
 ---
+import { googleRating } from '@data/contact'
 const stats = [
   { target: 100, suffix: '+', label: 'Clients Served' },
   { target: 12, suffix: '+', label: 'Services' },
-  { target: 4.8, suffix: '', label: 'Google Rating', decimals: 1 },
+  { target: googleRating.value, suffix: '', label: 'Google Rating', decimals: 1 },
   { target: 100, suffix: '%', label: 'Online Service' },
 ]
 ---

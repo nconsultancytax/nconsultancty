@@ -1,5 +1,5 @@
 ---
-import { MessageCircle } from 'lucide-astro'
+import MessageCircle from 'lucide-astro/MessageCircle'
 import { contact } from '@data/contact'
 ---
 
@@ -22,6 +22,6 @@ import { contact } from '@data/contact'
 <script>
   // Track WhatsApp click
   document.querySelector('a[aria-label="Chat on WhatsApp"]')?.addEventListener('click', () => {
-    window.dataLayer?.push({ event: 'whatsapp_click', location: 'floating_button' })
+    window.gtag?.('event', 'whatsapp_click', { location: 'floating_button' })
   })
 </script>

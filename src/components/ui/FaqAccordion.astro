@@ -1,6 +1,7 @@
 ---
 import type { FaqItem } from '@data/faqs'
-import { Plus, Minus } from 'lucide-astro'
+import Plus from 'lucide-astro/Plus'
+import Minus from 'lucide-astro/Minus'
 
 interface Props {
   items: FaqItem[]
@@ -106,7 +107,7 @@ const { items, firstOpen = true } = Astro.props
 
         // Fire analytics
         const faqId = btn.closest('.faq-item')?.getAttribute('data-faq-id')
-        window.dataLayer?.push({ event: 'faq_expand', question_id: faqId })
+        window.gtag?.('event', 'faq_expand', { question_id: faqId })
       }
     })
   })

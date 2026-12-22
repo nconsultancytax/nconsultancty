@@ -2,7 +2,7 @@
 import ServiceLayout from '@layouts/ServiceLayout.astro'
 import { getServiceBySlug, getRelatedServices } from '@data/services'
 import ServiceCard from '@components/cards/ServiceCard.astro'
-import { CheckCircle } from 'lucide-astro'
+import CheckCircle from 'lucide-astro/CheckCircle'
 
 const service = getServiceBySlug('company-registration')!
 const related = getRelatedServices('company-registration', 3)
