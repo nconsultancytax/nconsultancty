@@ -79,7 +79,6 @@ export const legalLinks = [
   { label: 'Privacy Policy', href: '/privacy-policy/' },
   { label: 'Terms of Use', href: '/terms-of-use/' },
   { label: 'Disclaimer', href: '/disclaimer/' },
-  { label: 'Refund & Cancellation', href: '/refund-cancellation-policy/' },
 ]
 
 export { contact as contactInfo } from './contact'
