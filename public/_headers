@@ -14,3 +14,11 @@
 # HTML: let browsers reuse a page for 5 min, then refresh in the background
 /*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+# Markdown / text versions for AI agents
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
